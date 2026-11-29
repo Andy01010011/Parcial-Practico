@@ -160,8 +160,8 @@ ParcialPractico/
 **Cómo se hizo:** `login.php` valida usuario y contraseña (con `password_verify()`). Si son correctos, no se da acceso todavía: se redirige a `verificar_2fa.php`, donde se pide el código de 6 dígitos de la app.
 
 📸 **Evidencia:**
-![Login](docs/img/08-login.png)
-![Solicitud del código 2FA](docs/img/09-verificar-2fa.png)
+<img width="886" height="796" alt="image" src="https://github.com/user-attachments/assets/b15eaad1-39bd-4504-bed0-720f14948a17" />
+
 
 ---
 
@@ -177,8 +177,7 @@ Al pasar a la fase 2 se regenera el ID de sesión con `session_regenerate_id(tru
 **Por qué:** así nadie puede saltarse el 2FA entrando directamente a la URL protegida, y regenerar el ID previene el **secuestro de sesión (session fixation)**.
 
 📸 **Evidencia:**
-![Acceso exitoso a bienvenido.php](docs/img/10-bienvenido.png)
-![Acceso denegado sin completar el 2FA](docs/img/11-acceso-denegado.png)
+<img width="795" height="431" alt="image" src="https://github.com/user-attachments/assets/f2cc8264-f3a4-460f-a427-9bdaa6fabded" />
 
 ---
 
@@ -192,7 +191,7 @@ Al pasar a la fase 2 se regenera el ID de sesión con `session_regenerate_id(tru
 **Por qué:** programar contra una interfaz permite cambiar el algoritmo de hash en el futuro sin modificar el resto del sistema, y las contraseñas nunca se guardan en texto plano.
 
 📸 **Evidencia:**
-![Hash almacenado en la base de datos](docs/img/12-hash.png)
+<img width="1617" height="327" alt="image" src="https://github.com/user-attachments/assets/cdbcd8bf-2a54-4f43-b5ee-c95cb4e44f9f" />
 
 ---
 
@@ -207,8 +206,8 @@ Al pasar a la fase 2 se regenera el ID de sesión con `session_regenerate_id(tru
 **Por qué:** un atacante no puede leer el token de la sesión de la víctima, por lo que no puede falsificar una petición válida.
 
 📸 **Evidencia:**
-![Token CSRF en el código fuente del formulario](docs/img/13-csrf-token.png)
-![Solicitud rechazada por token inválido](docs/img/14-csrf-rechazado.png)
+<img width="1023" height="390" alt="image" src="https://github.com/user-attachments/assets/f40688f0-4089-4add-85c1-6a4a98e53948" />
+
 
 ---
 
@@ -218,8 +217,10 @@ Al pasar a la fase 2 se regenera el ID de sesión con `session_regenerate_id(tru
 **Cómo se hizo:** se crearon las tablas necesarias con claves primarias, restricciones `UNIQUE` (usuario y correo) y tipos de datos adecuados. Tras registrar usuarios de prueba se verificó el contenido desde phpMyAdmin.
 
 📸 **Evidencia:**
-![Tabla 1 con datos](docs/img/15-tabla-1.png)
-![Tabla 2 con datos](docs/img/16-tabla-2.png)
+<img width="1597" height="593" alt="image" src="https://github.com/user-attachments/assets/af2cdf75-f16c-40af-9f62-4dfdac62b8d8" />
+<img width="1372" height="167" alt="image" src="https://github.com/user-attachments/assets/cb5f3d23-aff2-448e-b565-eb440257fd61" />
+
+
 
 ---
 
