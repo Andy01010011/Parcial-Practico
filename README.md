@@ -108,7 +108,8 @@ ParcialPractico/
 **Por qué:** se evita que la persona llene todo el formulario para enterarse al final de que el usuario ya existe. Además, la columna en la BD se define como `UNIQUE` para garantizar la regla aunque falle el frontend.
 
 📸 **Evidencia:**
-AQUI FALTA LA FOTO
+<img width="1917" height="875" alt="image" src="https://github.com/user-attachments/assets/c0f37ed4-2b02-4e1d-82f6-ed136e5ced42" />
+
 ---
 
 ### 4. Clase para el formulario de registro
@@ -125,20 +126,21 @@ AQUI FALTA LA FOTO
 
 **Cómo se hizo:** `clases/Sanitizador.php` contiene métodos estáticos aplicados según el tipo de campo, siguiendo la tabla de la rúbrica:
 
-| Campo | ¿Se sanitiza? | Técnica aplicada |
+| Campo / Método | ¿Se sanitiza? | Técnica aplicada |
 |---|---|---|
-| Nombre / Apellido | ✅ | `trim()`, `strip_tags()`, `htmlspecialchars()` (conservando tildes y apóstrofes) |
-| Sexo | ✅ | Validación contra lista fija de valores permitidos |
-| Usuario | ✅ | Solo letras, números y guion bajo + validación de longitud |
-| Correo | ✅ | `filter_var()` con `FILTER_VALIDATE_EMAIL` y `FILTER_SANITIZE_EMAIL` |
-| Fecha del sistema | ❌ | La genera el servidor (`date()`), no viene del usuario |
-| Hash de contraseña | ❌ | Lo genera `password_hash()`; la contraseña en texto plano sí se valida antes |
-| Secreto 2FA | ✅ | Validación con expresión regular Base32 (`/^[A-Z2-7=]+$/`) |
+| Texto general (`texto()`) | ✅ | `trim()` y `strip_tags()` para eliminar espacios extremos y etiquetas HTML/PHP |
+| Usuario (`usuario()`) | ✅ | `trim()` y `preg_replace('/[^a-zA-Z0-9_]/', '', ...)` para permitir solo letras, números y guion bajo |
+| Correo (`email()`) | ✅ | `trim()` y `filter_var()` con `FILTER_SANITIZE_EMAIL` |
+| Números (`numero()`) | ✅ | `filter_var()` con `FILTER_SANITIZE_NUMBER_INT` y conversión explícita `(int)` |
+| Salida HTML (`salidaHtml()`) | ✅ | `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` para escapar caracteres especiales en vistas |
+| Contraseña en texto plano | ❌ | No se sanitiza para no alterar caracteres especiales antes de generar el hash |
+| Fecha y hash en BD | ❌ | Los genera directamente el servidor (`CURRENT_TIMESTAMP` y `password_hash()`) |
 
 **Por qué:** previene ataques XSS e inyección SQL y asegura que los datos almacenados sean limpios y consistentes. Se usan además consultas preparadas (PDO) para el acceso a la BD.
 
 📸 **Evidencia:**
-AQUI TAMBIEN FALTA FOTO
+<img width="1481" height="945" alt="image" src="https://github.com/user-attachments/assets/1bbb49bc-89aa-4932-91a7-e4bd0c3a3b0b" />
+
 ---
 
 ### 6. Generación del código QR (5 pts)
