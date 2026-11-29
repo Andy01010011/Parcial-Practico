@@ -151,9 +151,7 @@ ParcialPractico/
 **Por qué:** el QR evita escribir manualmente el secreto y vincula la cuenta con la app generadora de códigos temporales (TOTP).
 
 📸 **Evidencia:**
-![Código QR generado](docs/img/06-qr.png)
-![Cuenta agregada en Google Authenticator](docs/img/07-authenticator.png)
-
+<img width="712" height="861" alt="image" src="https://github.com/user-attachments/assets/2f86feec-0392-4479-948f-506612c8496c" />
 ---
 
 ### 7. Inicio de sesión que solicita el código antes de entrar
